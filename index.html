@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAVARRA — Safari Lodge Investment</title>
+  <meta name="description" content="Savarra — Investment Project in private safari lodge, Southern Plains. Sustainable stays and limited luxury ownership." />
+
+  <!-- Lenis CSS from jsDelivr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.css" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+
+  <!-- =========================================================================
+       Section 1 — Hero (scroll area 400vh, sand background)
+       ========================================================================= -->
+  <section class="hero-scroll-area">
+    <!-- Sticky 100vh hero window -->
+    <div class="hero-w">
+      <!-- Camera move dolly canvas for desktop -->
+      <canvas class="hero-video-canvas"></canvas>
+      <!-- Mobile fallback plate image -->
+      <img
+        class="hero-poster-fallback"
+        src="https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261127_075131_03af1295-d235-4be2-98ac-3762e8b10de0.png&w=2048&q=90"
+        alt="Savarra Lodge Courtyard"
+      />
+
+      <!-- Hero Overlay Content -->
+      <div class="hero-s">
+        <!-- Navigation Bar -->
+        <nav class="hero-nav" aria-label="Main Navigation">
+          <div class="nav-left">
+            <a href="#prologue" class="menu-btn" aria-label="Open menu">
+              <span class="burger-lines"></span>
+              <span class="lbl">MENU</span>
+            </a>
+            <a href="#prologue" class="nav-link lbl">ABOUT</a>
+          </div>
+
+          <div class="nav-center">
+            <a href="#top" class="brand-logo" aria-label="Savarra Home">SAVARRA</a>
+          </div>
+
+          <div class="nav-right">
+            <span class="nav-lang lbl">EN</span>
+            <a href="#prologue" class="consult-btn lbl">CONSULTATION</a>
+          </div>
+        </nav>
+
+        <!-- Top Left Project Tag -->
+        <div class="hero-tag lbl">INVESTMENT PROJECT</div>
+
+        <!-- Giant Slat Wordmark -->
+        <div class="wordmark-w">
+          <canvas class="wordmark-canvas"></canvas>
+        </div>
+
+        <!-- Circular Badge -->
+        <a href="#prologue" class="hero-badge lbl" aria-label="Invest in Savarra">
+          INVEST IN<br />SAVARRA
+        </a>
+
+        <!-- Bottom Info Row -->
+        <div class="hero-info-row">
+          <div class="info-col">
+            <span class="info-title lbl">PRIVATE LODGE</span>
+            <span class="info-sub lbl">SOUTHERN PLAINS</span>
+          </div>
+          <div class="info-col">
+            <span class="info-title lbl">LONG-TERM VALUE</span>
+            <span class="info-sub lbl">SUSTAINABLE STAYS</span>
+          </div>
+          <div class="info-col">
+            <span class="info-title lbl">EXCLUSIVE ACCESS</span>
+            <span class="info-sub lbl">LIMITED OWNERSHIP</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intro Slat Scenes (200vh height, positioned at top 200vh) -->
+    <!-- Background Slat Scene (Desktop only: ridge, cloud, egrets) -->
+    <div class="intro-bg-scene">
+      <canvas class="intro-bg-canvas slat-full-canvas"></canvas>
+    </div>
+
+    <!-- Foreground Over Slat Scene (hills, huts, acacia, herd, cloud, egrets) -->
+    <div class="intro-over-scene">
+      <canvas class="intro-over-canvas slat-full-canvas"></canvas>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       Section 2 — Prologue (118vh, background #120c07)
+       ========================================================================= -->
+  <section class="prologue-sec" id="prologue">
+    <!-- Slat canvas: left/right acacias, herd, egrets -->
+    <canvas class="prologue-canvas"></canvas>
+
+    <div class="prologue-content">
+      <div class="prologue-quote-box">
+        <blockquote class="prologue-quote">
+          WHERE THE PLAINS STRETCH GOLD TO THE EDGE OF THE SKY AND THE NIGHT FIRE GATHERS OLD STORIES, SAVARRA OPENS A DOOR TO THE WILD THAT NEVER CLOSES
+        </blockquote>
+      </div>
+
+      <div class="prologue-label lbl">
+        <span class="dots-left"></span>
+        <span>PROLOGUE</span>
+        <span class="dots-right"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Slat Band Strip (transition art: 26vh dark-to-cream) -->
+  <div class="band-strip" aria-hidden="true">
+    <canvas class="band-canvas"></canvas>
+  </div>
+
+  <!-- =========================================================================
+       Section 3 — Why Savarra Captivates (300vh, background #edd9cf)
+       ========================================================================= -->
+  <section class="why-sec" id="why">
+    <div class="why-sticky">
+      <!-- Full-bleed slat canvas: flying egrets, acacias -->
+      <canvas class="why-slat-canvas"></canvas>
+
+      <!-- Centered 1440u x 790u frame -->
+      <div class="why-frame">
+        <div class="why-title-block">
+          <div class="why-label lbl">··· UNIQUENESS ···</div>
+          <h2 class="why-h2">
+            WHY SAVARRA<br />
+            <span class="why-line2">CAPTIVATES</span>
+          </h2>
+        </div>
+
+        <!-- 3 Cards -->
+        <a href="#prologue" class="card-item card-1" aria-label="Canvas suite"></a>
+        <a href="#prologue" class="card-item card-2" aria-label="Open-air bath"></a>
+        <a href="#prologue" class="card-item card-3" aria-label="Fire lounge"></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fixed Sound Equalizer Icon -->
+  <button class="sound-btn" aria-label="Toggle Sound" title="Sound Equalizer">
+    <span class="sound-bar"></span>
+    <span class="sound-bar"></span>
+    <span class="sound-bar"></span>
+    <span class="sound-bar"></span>
+    <span class="sound-bar"></span>
+  </button>
+
+  <!-- =========================================================================
+       Libraries in exact required order
+       ========================================================================= -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.min.js"></script>
+
+  <!-- Main Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
