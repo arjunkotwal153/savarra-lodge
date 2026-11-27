@@ -115,7 +115,7 @@ function markSharedVideoActive(url, canvasId, active) {
   if (active) {
     entry.activeCanvases.add(canvasId);
     if (entry.video.paused && !prefersReduced) {
-      entry.video.play().catch(() => {});
+      entry.video.play().catch(() => { });
     }
   } else {
     entry.activeCanvases.delete(canvasId);
@@ -295,11 +295,11 @@ function slatCanvas(canvas, layersConfig, options = {}) {
   gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
     -1, -1,
-     1, -1,
-    -1,  1,
-    -1,  1,
-     1, -1,
-     1,  1
+    1, -1,
+    -1, 1,
+    -1, 1,
+    1, -1,
+    1, 1
   ]), gl.STATIC_DRAW);
 
   const a_pos = gl.getAttribLocation(program, "a_pos");
@@ -718,7 +718,7 @@ function initScrollVideo() {
   video.addEventListener("loadeddata", () => {
     grabCanvas.width = video.videoWidth;
     grabCanvas.height = video.videoHeight;
-    video.play().catch(() => {});
+    video.play().catch(() => { });
     if ("requestVideoFrameCallback" in video) {
       video.requestVideoFrameCallback(grabFrame);
     } else {
@@ -1063,21 +1063,21 @@ function initScenes() {
       },
       ...(isDesk
         ? [
-            {
-              type: "image",
-              src: ASSETS.acacia,
-              config: {
-                x: "70%",
-                y: "42%",
-                width: "43.5%",
-                height: "52%",
-                blackPoint: 55,
-                whitePoint: 175,
-                xSquares: 150,
-                ySquares: 100,
-              },
+          {
+            type: "image",
+            src: ASSETS.acacia,
+            config: {
+              x: "70%",
+              y: "42%",
+              width: "43.5%",
+              height: "52%",
+              blackPoint: 55,
+              whitePoint: 175,
+              xSquares: 150,
+              ySquares: 100,
             },
-          ]
+          },
+        ]
         : []),
       {
         type: "video",
@@ -1095,20 +1095,20 @@ function initScenes() {
       },
       ...(isDesk
         ? [
-            {
-              type: "image",
-              src: ASSETS.cloud,
-              config: {
-                x: "5%",
-                y: "25%",
-                width: "65%",
-                height: "45vw",
-                gamma: 0.55,
-                blackPoint: 25,
-                whitePoint: 255,
-              },
+          {
+            type: "image",
+            src: ASSETS.cloud,
+            config: {
+              x: "5%",
+              y: "25%",
+              width: "65%",
+              height: "45vw",
+              gamma: 0.55,
+              blackPoint: 25,
+              whitePoint: 255,
             },
-          ]
+          },
+        ]
         : []),
       {
         type: "video",
@@ -1615,32 +1615,33 @@ function initWhy() {
       const topTree = slatInstance.layers[1];
       const botTree = slatInstance.layers[2];
 
-      // Title: scale 0 -> 1, ease InOut from "top 70%" to "top -40%"
+      // Title: scale 0 -> 1, ease InOut
       if (titleBlock) {
         gsap.fromTo(
           titleBlock,
-          { scale: 0 },
+          { scale: 0.3, opacity: 0 },
           {
             scale: 1,
+            opacity: 1,
             ease: "InOut",
             scrollTrigger: {
               trigger: whySec,
-              start: "top 70%",
-              end: "top -40%",
+              start: "top 85%",
+              end: "top 25%",
               scrub: true,
             },
           }
         );
       }
 
-      // Draw-in: egrets and trees tween to final levels from "top 80%" to "top -60%"
+      // Draw-in: egrets and trees tween to final levels
       gsap.to(
         {},
         {
           scrollTrigger: {
             trigger: whySec,
-            start: "top 80%",
-            end: "top -60%",
+            start: "top 95%",
+            end: "top 20%",
             scrub: true,
             onUpdate: (self) => {
               const p = self.progress;
@@ -1686,14 +1687,14 @@ function initWhy() {
       });
 
       // Cards fly in tilted from right into mockup layout
-      // Timeline from "top top" to "bottom bottom" (scrub)
+      // Triggers as soon as Section 3 approaches viewport top and settles gracefully
       const rng = createRNG(3);
       const cardTl = gsap.timeline({
         scrollTrigger: {
           trigger: whySec,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: true,
+          start: "top 70%",
+          end: "bottom 95%",
+          scrub: 0.4,
         },
       });
 
@@ -1706,8 +1707,10 @@ function initWhy() {
         const ry = 5 * signY;
         const rrot = (5 * rng() + 5) * signRot;
 
-        const cardRect = card.getBoundingClientRect();
-        const startXDist = window.innerWidth - cardRect.left + 40;
+        // Position from offscreen right in viewport coordinates
+        const cardParent = card.parentElement;
+        const parentRect = cardParent.getBoundingClientRect();
+        const startXDist = Math.max(window.innerWidth, parentRect.width) + 120;
         const extraY = i % 2 === 0 ? 15 : -15;
 
         cardTl.fromTo(
@@ -1715,23 +1718,25 @@ function initWhy() {
           {
             x: startXDist,
             xPercent: rx,
-            yPercent: ry + 75 + extraY,
+            yPercent: ry + 50 + extraY,
             rotation: rrot,
+            opacity: 0,
           },
           {
             x: 0,
             xPercent: 0,
             yPercent: 0,
             rotation: 0,
+            opacity: 1,
             ease: "Out",
             duration: 1,
           },
-          i * 0.45
+          i * 0.25
         );
       });
 
-      // Final .35 hold
-      cardTl.to({}, { duration: 0.35 });
+      // Brief settling hold so cards are fully rested at the page bottom
+      cardTl.to({}, { duration: 0.25 });
     } else if (slatInstance && prefersReduced) {
       slatInstance.layers[0].config.blackPoint = 200;
       slatInstance.layers[0].config.whitePoint = 55;

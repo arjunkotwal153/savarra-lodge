@@ -46,6 +46,7 @@
   :root {
     --u: calc(100vw / 390);
   }
+
   @media (orientation: landscape) {
     :root {
       --u: calc(100vh / 390);
@@ -53,13 +54,16 @@
   }
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html, body {
+html,
+body {
   width: 100%;
   background-color: var(--dark);
   color: var(--cream);
@@ -222,6 +226,7 @@ button {
   letter-spacing: 0.06em;
   transition: transform 0.2s ease, filter 0.2s ease;
 }
+
 .consult-btn:hover {
   filter: brightness(1.08);
 }
@@ -287,6 +292,7 @@ button {
   -webkit-backdrop-filter: blur(2px);
   transition: background-color 0.3s ease;
 }
+
 .hero-badge:hover {
   background-color: rgba(240, 226, 212, 0.08);
 }
@@ -389,15 +395,39 @@ button {
   transition: background-color 0.4s ease;
 }
 
-.sound-bar:nth-child(1) { height: 60%; animation-delay: -0.3s; }
-.sound-bar:nth-child(2) { height: 90%; animation-delay: -0.6s; }
-.sound-bar:nth-child(3) { height: 40%; animation-delay: -0.15s; }
-.sound-bar:nth-child(4) { height: 100%; animation-delay: -0.45s; }
-.sound-bar:nth-child(5) { height: 50%; animation-delay: 0s; }
+.sound-bar:nth-child(1) {
+  height: 60%;
+  animation-delay: -0.3s;
+}
+
+.sound-bar:nth-child(2) {
+  height: 90%;
+  animation-delay: -0.6s;
+}
+
+.sound-bar:nth-child(3) {
+  height: 40%;
+  animation-delay: -0.15s;
+}
+
+.sound-bar:nth-child(4) {
+  height: 100%;
+  animation-delay: -0.45s;
+}
+
+.sound-bar:nth-child(5) {
+  height: 50%;
+  animation-delay: 0s;
+}
 
 @keyframes eq-bounce {
-  0% { transform: scaleY(0.25); }
-  100% { transform: scaleY(1); }
+  0% {
+    transform: scaleY(0.25);
+  }
+
+  100% {
+    transform: scaleY(1);
+  }
 }
 
 .sound-btn.off .sound-bar {
@@ -472,7 +502,8 @@ button {
   pointer-events: auto;
 }
 
-.dots-left::before, .dots-right::after {
+.dots-left::before,
+.dots-right::after {
   content: "•  •  •";
   opacity: 0.8;
 }
@@ -502,7 +533,7 @@ button {
 .why-sec {
   position: relative;
   width: 100%;
-  height: 300vh;
+  height: 180vh;
   background-color: var(--stage);
   z-index: 4;
 }
@@ -511,7 +542,7 @@ button {
   position: sticky;
   top: 0;
   left: 0;
-  width: 100%;
+  width: 100vw;
   height: 100vh;
   overflow: hidden;
 }
@@ -528,11 +559,12 @@ button {
 
 .why-frame {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+  inset: 0;
+  margin: auto;
   width: calc(1440 * var(--u));
   height: calc(790 * var(--u));
+  max-width: 100vw;
+  max-height: 100vh;
   z-index: 2;
   pointer-events: none;
 }
@@ -540,7 +572,7 @@ button {
 .why-title-block {
   position: absolute;
   left: calc(215 * var(--u));
-  top: calc(400 * var(--u));
+  top: calc(280 * var(--u));
   transform-origin: 40% 60%;
   pointer-events: auto;
 }
@@ -849,7 +881,13 @@ button {
     animation: none !important;
     transform: scaleY(0.7) !important;
   }
-  .card-item, .hero-w, .hero-s, .wordmark-w, .hero-badge, .hero-tag {
+
+  .card-item,
+  .hero-w,
+  .hero-s,
+  .wordmark-w,
+  .hero-badge,
+  .hero-tag {
     transition: none !important;
   }
 }
